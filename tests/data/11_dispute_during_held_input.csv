@@ -1,0 +1,6 @@
+type,client,tx,amount
+deposit,1,1,50.0
+deposit,1,2,30.0
+dispute,1,1,
+withdrawal,1,3,20.0
+dispute,1,2,
