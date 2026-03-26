@@ -79,16 +79,6 @@ The engine takes `io::Read`, so it works identically with files, pipes, and netw
 cargo test
 ```
 
-## Stress Testing
-
-A streaming transaction generator is included for load testing:
-
-```
-cargo run --release --bin generate -- 1000000 --with-disputes | cargo run --release -- /dev/stdin
-```
-
-This validates streaming behavior with non-seekable input. See `src/bin/generate.rs`.
-
 ## Acknowledgments
 
 Authored by Sergey Zabelin with assistance from Claude Code (Anthropic). Design review validated via ChatGPT (OpenAI) and Grok (xAI) through a [multi-model consensus workflow](https://github.com/szabelin/llm-consensus-rs).
