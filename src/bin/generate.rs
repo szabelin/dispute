@@ -14,7 +14,6 @@
 use std::env;
 use std::io::{self, BufWriter, ErrorKind, Write};
 
-
 fn main() {
     let args: Vec<String> = env::args().collect();
 

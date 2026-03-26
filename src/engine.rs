@@ -39,10 +39,10 @@ impl Engine {
 
     fn process_transaction(&mut self, tx: Transaction) {
         // Locked accounts reject everything
-        if let Some(account) = self.accounts.get(&tx.client) {
-            if account.locked {
-                return;
-            }
+        if let Some(account) = self.accounts.get(&tx.client)
+            && account.locked
+        {
+            return;
         }
 
         match tx.r#type {
@@ -165,7 +165,10 @@ impl Engine {
 
         csv_writer.write_record(["client", "available", "held", "total", "locked"])?;
 
-        for (&client_id, account) in &self.accounts {
+        let mut sorted_accounts: Vec<_> = self.accounts.iter().collect();
+        sorted_accounts.sort_by_key(|&(&id, _)| id);
+
+        for (&client_id, account) in sorted_accounts {
             csv_writer.write_record(&[
                 client_id.to_string(),
                 account.available.round_dp(4).normalize().to_string(),
